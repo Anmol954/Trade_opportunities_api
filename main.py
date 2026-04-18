@@ -14,7 +14,7 @@ import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from pydantic import BaseModel
 
 from config import settings
@@ -305,9 +305,9 @@ The {sector} sector presents practical near-term trade opportunities. Validate a
 
 
 # ── Routes ────────────────────────────────────────────────────────────────────
-@app.get("/", tags=["Health"], response_model=HealthResponse)
+@app.get("/", include_in_schema=False)
 async def root():
-    return {"status": "ok", "message": "Trade Opportunities API is running."}
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health", tags=["Health"], response_model=HealthResponse)

@@ -117,7 +117,7 @@ curl -H "Authorization: Bearer demo-key-12345" \
 
 ## Additional Endpoints
 
-- `GET /` - Root status
+- `GET /` - Redirects to custom docs UI
 - `GET /health` - Service health timestamp
 - `POST /auth/register` - Issue guest API key
 - `GET /sectors` - List supported sectors
